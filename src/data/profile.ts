@@ -48,6 +48,7 @@ export const HISTORY: HistoryGroup[] = [
     items: [
       { period: "2024.12", title: "정보처리기사", subtitle: "한국산업인력공단" },
       { period: "2026.04", title: "TOEIC Speaking IM3", subtitle: "한국TOEIC위원회" },
+      { period: "2026.12", title: "SQL 개발자 (SQLD)", subtitle: "한국데이터산업진흥원" },
     ],
   },
 ];

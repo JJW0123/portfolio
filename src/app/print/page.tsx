@@ -330,8 +330,12 @@ export default function PrintPage() {
                       <p className="m-0 flex flex-wrap items-baseline gap-x-2.5">
                         <span className="text-[14px] font-semibold">{item.title}</span>
                         {item.status && <span className="text-[11px] font-semibold text-accent-ink">{item.status}</span>}
+                        {item.subtitle && (
+                          <span className={`text-[12px] text-muted ${group.label === "자격" ? "" : "mt-0.5 basis-full"}`}>
+                            {item.subtitle}
+                          </span>
+                        )}
                       </p>
-                      {item.subtitle && <p className="m-0 mt-0.5 text-[12px] text-muted">{item.subtitle}</p>}
                       {item.details && (
                         <ul className="m-0 mt-1 list-none p-0">
                           {item.details.map((detail) => (
