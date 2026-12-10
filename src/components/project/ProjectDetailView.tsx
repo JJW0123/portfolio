@@ -36,9 +36,10 @@ interface ProjectDetailViewProps {
 /** 상세 페이지 본문. 단독 페이지와 메인 위에 열리는 패널이 같이 씁니다. */
 export function ProjectDetailView({ project, prev, next, scrollContainer, onSelectProject, onScrollTop }: ProjectDetailViewProps) {
   const isPanel = Boolean(scrollContainer);
-  const slides = project.media ?? [];
+  const { architecture, retroMedia } = project;
+  const media = project.media ?? [];
+  const slides = architecture ? [architecture, ...media] : media;
   const roleDetail = project.roleDetail ?? project.role;
-  const { retroMedia } = project;
   const { openImage, imageZoom } = useImageZoom();
 
   const sections = [
@@ -67,7 +68,7 @@ export function ProjectDetailView({ project, prev, next, scrollContainer, onSele
       </header>
 
       {slides.length > 0 && (
-        <MediaSlider slides={slides} label={`${project.title} 화면`} note={project.mediaNote} />
+        <MediaSlider slides={slides} label={`${project.title} 이미지`} note={project.mediaNote} />
       )}
 
       <Section id="overview" num={num("overview")} title="개요">
@@ -180,7 +181,7 @@ export function ProjectDetailView({ project, prev, next, scrollContainer, onSele
                 aria-haspopup="dialog"
                 aria-label={`이미지 확대: ${retroMedia.caption ?? retroMedia.alt}`}
                 onClick={(event) =>
-                  openImage({ items: [retroMedia], index: 0, trigger: event.currentTarget, originalSize: true })
+                  openImage({ items: [retroMedia], index: 0, trigger: event.currentTarget })
                 }
                 className="relative block w-full cursor-zoom-in border-0 bg-transparent p-0"
               >
@@ -193,10 +194,10 @@ export function ProjectDetailView({ project, prev, next, scrollContainer, onSele
               </figcaption>
             </figure>
           )}
-          {retroMedia && imageZoom}
         </Section>
       )}
 
+      {retroMedia && imageZoom}
       <ProjectPager prev={prev} next={next} onSelect={onSelectProject} />
       <Footer bordered onTop={onScrollTop} />
       <SideProgress key={project.slug} sections={sections} container={scrollContainer} />

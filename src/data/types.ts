@@ -8,6 +8,8 @@ export interface MediaItem {
   src: string;
   alt: string;
   caption?: string;
+  /** 세부 글자를 읽을 수 있도록 확대 화면에서 원본 크기로 표시합니다. */
+  originalSize?: boolean;
 }
 
 export interface ProblemStep {
@@ -41,6 +43,8 @@ export interface Project {
   hoverPreview?: MediaItem;
   /** 상세 페이지 상단 슬라이드. 첫 장은 목록에 마우스를 올렸을 때 미리보기로도 쓰입니다. */
   media?: MediaItem[];
+  /** 상세 페이지 상단 슬라이드의 첫 장 */
+  architecture?: MediaItem;
   mediaNote?: string;
   metrics: Metric[];
   metricNote?: string;

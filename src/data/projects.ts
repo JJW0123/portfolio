@@ -16,7 +16,7 @@ export const PROJECTS: Project[] = [
       src: "/projects/stock-simulation/hover-preview.png",
       alt: "스트리머 모의투자 서비스의 종목 목록과 매수 주문 화면",
     },
-    mediaNote: "서비스 운영은 종료됐습니다. 아래 화면에는 시연용 데이터를 사용했습니다.",
+    mediaNote: "서비스 운영은 종료됐습니다. 서비스 화면에는 시연용 데이터를 사용했습니다.",
     // TODO: 시연 영상 추가
     media: [
       {
@@ -39,6 +39,12 @@ export const PROJECTS: Project[] = [
     metricNote: "2026.05.18–06.18 (31일간 집계)",
     stack: ["Java 17", "Spring Boot", "MySQL", "Redis", "Nginx", "Prometheus", "Grafana"],
     stackNote: "시세와 순위는 조회 요청이 잦아 Redis에서 가져오도록 했습니다. 매수·매도 시에는 MySQL의 한 트랜잭션에서 거래 내역을 기록하고 잔고를 갱신했습니다.",
+    architecture: {
+      src: "/projects/stock-simulation/architecture.png",
+      alt: "Cloudflare를 거쳐 OCI의 Spring Boot로 요청을 전달하고 MySQL·Redis와 연결하는 운영 구성도",
+      caption: "가상 주식 시뮬레이션 운영 아키텍처",
+      originalSize: true,
+    },
     steps: [
       {
         title: "배당 지급을 건별로 분리",
@@ -64,6 +70,7 @@ export const PROJECTS: Project[] = [
       src: "/projects/stock-simulation/grafana-api-request-rate.png",
       alt: "시간에 따른 초당 API 요청 수의 변화를 보여주는 그래프",
       caption: "API별 초당 요청 수 · Grafana",
+      originalSize: true,
     },
     links: [{ label: "GitHub", href: "https://github.com/JJW0123/stock-simulation" }],
     note: "운영 당시 주소 virtual-stock.xyz · 2026년 7월 서비스 종료",
@@ -121,6 +128,12 @@ export const PROJECTS: Project[] = [
       "Spring Boot",
       "MySQL",
     ],
+    architecture: {
+      src: "/projects/forklift/architecture.png",
+      alt: "무인 지게차와 시뮬레이터, 화물 치수 측정 장비, AWS 관제 서버의 연결 구성도",
+      caption: "무인 지게차 물류 자동화 시스템 아키텍처",
+      originalSize: true,
+    },
     steps: [
       {
         title: "플라스틱 파렛트 검출 개선",
@@ -186,6 +199,12 @@ export const PROJECTS: Project[] = [
     metricNote:
       "로컬 LiveKit 방에서 지원자의 답변을 수신할 때 측정한 에이전트 프로세스의 CPU 사용률입니다. 오디오 프레임 길이를 10ms에서 100ms로 바꾼 뒤, 측정 범위가 8.5–10.8%에서 3.2–3.4%로 낮아졌습니다.",
     stack: ["Java 21", "Spring Boot", "Python", "FastAPI", "WebRTC", "LiveKit", "Jev", "Soniox", "ElevenLabs"],
+    architecture: {
+      src: "/projects/hangguet/architecture.png",
+      alt: "한끗 모의면접의 브라우저, LiveKit, 면접 에이전트, 외부 AI API와 저장소의 연결 구성도",
+      caption: "한끗 AI 모의면접 시스템 아키텍처",
+      originalSize: true,
+    },
     steps: [
       {
         title: "실시간 리액션을 위한 모델 선정",

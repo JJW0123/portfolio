@@ -157,11 +157,13 @@ test.describe("프로젝트 상세 페이지", () => {
 
   test("선택한 사진을 확대하고 닫으면 같은 사진으로 돌아간다", async ({ page }) => {
     await page.goto("/projects/stock-simulation/");
-    const imageButton = page.getByRole("button", { name: /^이미지 확대: 종목 목록/ });
-    await imageButton.click();
+    await page.getByRole("button", { name: "이미지 확대: 가상 주식 시뮬레이션 운영 아키텍처" }).click();
     const zoom = page.getByRole("dialog", { name: "이미지 확대 보기" });
     const enlarged = zoom.getByRole("img");
     await expect(zoom).toBeVisible();
+    await expect(enlarged).toHaveAttribute("src", /\/architecture\.png$/);
+    await expect.poll(() => enlarged.evaluate((image) => Math.round(image.getBoundingClientRect().width))).toBe(2400);
+    await zoom.getByRole("button", { name: "다음 이미지" }).click();
     await expect(enlarged).toHaveAttribute("src", /\/market-overview\.png$/);
     const displayedWidth = await enlarged.evaluate(async (image: HTMLImageElement) => {
       await image.decode();
@@ -170,7 +172,7 @@ test.describe("프로젝트 상세 페이지", () => {
     expect(displayedWidth).toBeGreaterThan(250);
     await zoom.getByRole("button", { name: "닫기" }).click();
     await expect(zoom).not.toBeVisible();
-    await expect(imageButton).toBeFocused();
+    await expect(page.getByRole("button", { name: /^이미지 확대: 종목 목록/ })).toBeFocused();
   });
 
   test("상세 패널에서 Esc는 이미지 확대부터 닫는다", async ({ page }) => {
@@ -178,7 +180,7 @@ test.describe("프로젝트 상세 페이지", () => {
     await page.goto("/", { waitUntil: "networkidle" });
     await page.locator("#project ol a").first().click();
     const panel = page.getByRole("dialog", { name: "가상 주식 시뮬레이션" });
-    const imageButton = panel.getByRole("button", { name: /^이미지 확대: 종목 목록/ });
+    const imageButton = panel.getByRole("button", { name: "이미지 확대: 가상 주식 시뮬레이션 운영 아키텍처" });
     await imageButton.click();
     const zoom = page.getByRole("dialog", { name: "이미지 확대 보기" });
     await expect(zoom).toBeVisible();
@@ -193,6 +195,7 @@ test.describe("프로젝트 상세 페이지", () => {
     await page.goto("/projects/forklift/");
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("무인 지게차 물류 자동화");
     await expect(page).toHaveTitle(/무인 지게차 물류 자동화/);
+    await expect(page.getByRole("button", { name: "이미지 확대: 무인 지게차 물류 자동화 시스템 아키텍처" })).toBeVisible();
 
     await page.getByRole("link", { name: /다음 프로젝트/ }).click();
     await expect(page).toHaveURL("/projects/hangguet/");
@@ -204,6 +207,8 @@ test.describe("프로젝트 상세 페이지", () => {
     await expect(page.getByRole("heading", { level: 2, name: "문제 해결" })).toBeVisible();
     await expect(page.getByRole("heading", { level: 2, name: "회고" })).toHaveCount(0);
 
+    await expect(page.getByRole("button", { name: "이미지 확대: 한끗 AI 모의면접 시스템 아키텍처" })).toBeVisible();
+    await page.getByRole("button", { name: "다음 이미지" }).click();
     const interview = page.getByRole("button", { name: "이미지 확대: 화상 면접 · 실시간 리액션과 인상 점수" });
     await expect(interview).toBeVisible();
     await expect.poll(() => interview.getByRole("img").evaluate((img: HTMLImageElement) => img.naturalWidth)).toBeGreaterThan(0);

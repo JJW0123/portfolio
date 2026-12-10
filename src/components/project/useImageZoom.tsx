@@ -14,8 +14,6 @@ interface OpenOptions {
   items: MediaItem[];
   index: number;
   trigger: HTMLElement;
-  /** 그래프처럼 원본 크기로 봐야 하는 이미지. 화면보다 크면 스크롤합니다. */
-  originalSize?: boolean;
   /** 확대 화면에서 다른 사진으로 넘겼을 때 바깥 슬라이더도 같은 사진으로 맞춥니다. */
   onIndexChange?: (index: number) => void;
   /** 닫을 때 돌아갈 자리(사진 버튼). 없으면 처음 누른 버튼으로 돌아갑니다. */
@@ -26,7 +24,6 @@ interface ZoomState {
   items: MediaItem[];
   index: number;
   direction: 1 | -1;
-  originalSize: boolean;
   session: number;
 }
 
@@ -80,7 +77,6 @@ export function useImageZoom() {
       items: options.items,
       index: options.index,
       direction: 1,
-      originalSize: Boolean(options.originalSize),
       session: sessionRef.current,
     });
     dialog.showModal();
@@ -154,7 +150,8 @@ export function useImageZoom() {
 
   const current = zoom?.items[zoom.index];
   const count = zoom?.items.length ?? 0;
-  const canSlide = count > 1 && !zoom?.originalSize;
+  const canSlide = count > 1;
+  const showMobileArrows = canSlide && zoom?.items.some((item) => item.originalSize);
 
   const imageZoom = (
     <dialog
@@ -189,13 +186,13 @@ export function useImageZoom() {
         <div
           className={cn(
             "absolute inset-x-0 top-14 bottom-16",
-            zoom.originalSize ? "overflow-auto overscroll-contain" : "md:inset-x-20",
+            current.originalSize ? "overflow-auto overscroll-contain" : "md:inset-x-20",
           )}
           onClick={(event) => {
             if (event.target === event.currentTarget) requestClose();
           }}
         >
-          {zoom.originalSize ? (
+          {current.originalSize ? (
             <div
               className="flex min-h-full w-max min-w-full items-center justify-center px-4"
               onClick={(event) => {
@@ -283,11 +280,14 @@ export function useImageZoom() {
         </div>
         {canSlide && (
           <>
-            <ZoomArrow direction="prev" onClick={() => go(-1)} />
-            <ZoomArrow direction="next" onClick={() => go(1)} />
+            <ZoomArrow direction="prev" onClick={() => go(-1)} showOnMobile={showMobileArrows} />
+            <ZoomArrow direction="next" onClick={() => go(1)} showOnMobile={showMobileArrows} />
           </>
         )}
-        <p className="absolute inset-x-0 bottom-0 m-0 flex h-16 items-center justify-center px-5 text-center text-[13px] text-white/70">
+        <p className={cn(
+          "absolute inset-x-0 bottom-0 m-0 flex h-16 items-center justify-center text-center text-[13px] text-white/70",
+          showMobileArrows ? "px-12 md:px-5" : "px-5",
+        )}>
           {current?.caption ?? current?.alt}
         </p>
       </div>
@@ -297,7 +297,11 @@ export function useImageZoom() {
   return { openImage, imageZoom };
 }
 
-function ZoomArrow({ direction, onClick }: { direction: "prev" | "next"; onClick: () => void }) {
+function ZoomArrow({ direction, onClick, showOnMobile }: {
+  direction: "prev" | "next";
+  onClick: () => void;
+  showOnMobile?: boolean;
+}) {
   const isNext = direction === "next";
   return (
     <button
@@ -305,7 +309,8 @@ function ZoomArrow({ direction, onClick }: { direction: "prev" | "next"; onClick
       aria-label={isNext ? "다음 이미지" : "이전 이미지"}
       onClick={onClick}
       className={cn(
-        "group/arrow pointer-events-auto absolute top-1/2 hidden h-24 w-20 -translate-y-1/2 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-2xl text-white/50 transition-colors duration-200 hover:text-white focus-visible:text-white md:flex",
+        "group/arrow pointer-events-auto absolute z-10 cursor-pointer items-center justify-center border-0 bg-transparent p-0 text-2xl text-white/50 transition-colors duration-200 hover:text-white focus-visible:text-white md:top-1/2 md:flex md:h-24 md:w-20 md:-translate-y-1/2",
+        showOnMobile ? "bottom-0 flex h-16 w-11 md:bottom-auto" : "hidden",
         isNext ? "right-0" : "left-0",
       )}
     >

@@ -98,7 +98,7 @@ export function MediaSlider({ slides, label, note }: MediaSliderProps) {
                   >
                     {/* eslint-disable-next-line @next/next/no-img-element -- 정적 내보내기라 next/image 최적화를 쓰지 않습니다. */}
                     <img src={slide.src} alt={slide.alt} draggable={false} className="size-full object-contain" />
-                    {isCurrent && (
+                    {isCurrent && !slide.originalSize && (
                       <span aria-hidden="true" className="absolute right-3 bottom-3 bg-bg/90 px-2.5 py-1.5 text-xs font-medium text-ink">
                         확대
                       </span>
@@ -112,7 +112,12 @@ export function MediaSlider({ slides, label, note }: MediaSliderProps) {
       </div>
       {/* 번호는 캡션 길이에 따라 움직이지 않도록 캡션 아래 한가운데에 고정합니다. */}
       <div className="mt-6 flex flex-col items-center gap-2 px-5 text-center" aria-live="polite">
-        {current?.caption && <span className="text-[13px] text-muted">{current.caption}</span>}
+        {current?.caption && (
+          <span className="text-[13px] text-muted">
+            {current.caption}
+            {current.originalSize && <span className="ml-2 text-xs">· 눌러서 확대</span>}
+          </span>
+        )}
         <div className="flex items-center gap-1">
           {isLoop && <ArrowButton direction="prev" onClick={() => emblaApi?.scrollPrev()} />}
           <span className="font-mono text-xs text-muted">
