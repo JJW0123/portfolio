@@ -43,7 +43,6 @@ export const PROJECTS: Project[] = [
       src: "/projects/stock-simulation/architecture.png",
       alt: "Cloudflare를 거쳐 OCI의 Spring Boot로 요청을 전달하고 MySQL·Redis와 연결하는 운영 구성도",
       caption: "가상 주식 시뮬레이션 운영 아키텍처",
-      originalSize: true,
     },
     steps: [
       {
@@ -132,7 +131,6 @@ export const PROJECTS: Project[] = [
       src: "/projects/forklift/architecture.png",
       alt: "무인 지게차와 시뮬레이터, 화물 치수 측정 장비, AWS 관제 서버의 연결 구성도",
       caption: "무인 지게차 물류 자동화 시스템 아키텍처",
-      originalSize: true,
     },
     steps: [
       {
@@ -203,7 +201,6 @@ export const PROJECTS: Project[] = [
       src: "/projects/hangguet/architecture.png",
       alt: "한끗 모의면접의 브라우저, LiveKit, 면접 에이전트, 외부 AI API와 저장소의 연결 구성도",
       caption: "한끗 AI 모의면접 시스템 아키텍처",
-      originalSize: true,
     },
     steps: [
       {

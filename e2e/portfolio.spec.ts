@@ -156,18 +156,34 @@ test.describe("프로젝트 상세 페이지", () => {
   });
 
   test("선택한 사진을 확대하고 닫으면 같은 사진으로 돌아간다", async ({ page }) => {
-    await page.goto("/projects/stock-simulation/");
+    await page.goto("/projects/stock-simulation/", { waitUntil: "networkidle" });
     await page.getByRole("button", { name: "이미지 확대: 가상 주식 시뮬레이션 운영 아키텍처" }).click();
     const zoom = page.getByRole("dialog", { name: "이미지 확대 보기" });
-    const enlarged = zoom.getByRole("img");
+    const architecture = zoom.getByRole("img", { name: /운영 구성도/ });
     await expect(zoom).toBeVisible();
-    await expect(enlarged).toHaveAttribute("src", /\/architecture\.png$/);
-    await expect.poll(() => enlarged.evaluate((image) => Math.round(image.getBoundingClientRect().width))).toBe(2400);
-    await zoom.getByRole("button", { name: "다음 이미지" }).click();
-    await expect(enlarged).toHaveAttribute("src", /\/market-overview\.png$/);
-    const displayedWidth = await enlarged.evaluate(async (image: HTMLImageElement) => {
+    await expect(architecture).toHaveAttribute("src", /\/architecture\.png$/);
+    await expect(architecture).toHaveCSS("opacity", "1");
+    await expect(architecture).toHaveCSS("transform", "none");
+    const layout = await architecture.evaluate(async (image: HTMLImageElement) => {
       await image.decode();
-      return image.getBoundingClientRect().width;
+      return {
+        width: image.clientWidth,
+        height: image.clientHeight,
+        viewportWidth: window.innerWidth,
+        viewportHeight: window.innerHeight,
+        originalWidth: image.naturalWidth,
+      };
+    });
+    expect(layout.width).toBeLessThan(layout.originalWidth);
+    expect(layout.width).toBeLessThanOrEqual(layout.viewportWidth);
+    expect(layout.height).toBeLessThanOrEqual(layout.viewportHeight);
+    await page.keyboard.press("ArrowRight");
+    const market = zoom.locator('img[src$="/market-overview.png"]');
+    await expect(market).toBeVisible();
+    await expect(architecture).not.toBeVisible();
+    const displayedWidth = await market.evaluate(async (image: HTMLImageElement) => {
+      await image.decode();
+      return image.clientWidth;
     });
     expect(displayedWidth).toBeGreaterThan(250);
     await zoom.getByRole("button", { name: "닫기" }).click();
